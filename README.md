@@ -1,93 +1,112 @@
-# Ubuntu-26.04
+# Ubuntu 26.04 LTS build container
 
+This container is based on Ubuntu 26.04, but contains many additional packages for software development, some of which are not part of the official repositories.
+It is intended to serve as build environment for many of our projects.
+The container build process has been upgraded to include both AMD64 and ARM64 architectures in the container.  
 
+DockerHub link: https://hub.docker.com/r/telosalliance/ubuntu-26.04
 
-## Getting started
+## Tools
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- Version Control: `git`
+- Build Systems: `autotools`, `cmake`, `make`
+- Compilers: `g++`, `gcc`, `golang`, `rustc`
+- Scripting Languages: `nodejs`/`npm`/`yarn`/`pnmp`, `perl`, `python`
+- Debug / Analysis: `cppcheck`, `gdb`, `shellcheck`, `valgrind`
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Prequisites
 
-## Add your files
+Make sure you have `docker` installed, and you are part of the `docker` group.
+Running as root is not recommended.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Environment Variables
 
-```
-cd existing_repo
-git remote add origin https://gitlab.telosalliance.net/docker/build/ubuntu-26.04.git
-git branch -M master
-git push -uf origin master
-```
+This container can be used in many different ways by adjusting the environment variables and mounts.
+It can be configured using the following environment variables, all of which are optional:
 
-## Integrate with your tools
-
-* [Set up project integrations](https://gitlab.telosalliance.net/docker/build/ubuntu-26.04/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+| Variable     | Description |
+| ------------ | ----------- |
+| `LINUX_USER` | Username inside container |
+| `LINUX_UID`  | UID for `LINUX_USER` |
+| `LINUX_GROUP`| Default group inside container |
+| `LINUX_GID`  | GID for `LINUX_GROUP` |
+| `LINUX_DIR`  | Directory to start in |
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### GitLab CI
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+To run a CI job using this image, add the following to your `.gitlab-ci.yml` file under the target job:
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+```yaml
+image: telosalliance/ubuntu-26.04:latest
+tags:
+ - docker
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### From a Shell Script
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+Using the `run-docker` shell script provided in this repository, you can use start the container using your existing username, group, and home directory.
+The script can be used to run a single command inside the container or start an interactive shell.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### From Makefiles
 
-## License
-For open source projects, say how it is licensed.
+You can use this container to execute any target by adding these lines to your `Makefile`:
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+```makefile
+# Run any target by prefixing it with `docker-`
+docker-%:
+	docker run --rm \
+		--env LINUX_USER=$(shell id -un) \
+		--env LINUX_UID=$(shell id -u) \
+		--env LINUX_GROUP=$(shell id -gn) \
+		--env LINUX_GID=$(shell id -g) \
+		--env LINUX_DIR="$(PWD)" \
+		--mount "src=$(HOME),target=$(HOME),type=bind" \
+		telosalliance/ubuntu-26.04:latest \
+		make $(@:docker-%=%)
+```
+
+### Building from Source
+
+If you need to make changes, you can also clone this repository and build it yourself.
+
+#### Building
+
+Building also pushes the successfully completed image to Docker Hub.
+
+The recommended way to produce the multiarch (amd64 + arm64) image is to build each architecture natively and then combine them:
+
+```shell
+# On an amd64 host
+make image-amd64
+
+# On an arm64 host
+make image-arm64
+
+# On either host, once both of the above have finished
+make manifest
+```
+
+`make` (or `make image`) builds both architectures in a single command using `buildx` and qemu emulation.
+Emulated arm64 builds are very slow and can fail on some hosts (for example, `tar` errors with `Invalid argument` while installing Go), so prefer the native builds above.
+
+To test an architecture without pushing, run `docker build --progress=plain -t ubuntu-26.04-test .` on a host of that architecture.
+
+#### Running
+
+To run the image you built in the previous step, type:
+
+```shell
+make run
+```
+
+This will also set up a user and bind mount your /home directory inside the container.
+
+You can optionally set extra args to pass to `docker` by calling `make` with `ARGS=<args>`.
+For example, if you are having network problems you can try using the host's network:
+
+```shell
+make run ARGS="--network=host"
+```
+# ubuntu-26.04
