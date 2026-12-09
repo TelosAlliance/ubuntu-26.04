@@ -163,9 +163,13 @@ cargo install cargo-lichking
 cargo install cargo-deb
 cargo install cargo-generate-rpm
 
-# Add Rust target
-echo "Adding Rust target: \$RUST_TARGET"
-rustup target add "\$RUST_TARGET"
+# Add Rust targets: the native musl one, plus the musl targets of the other
+# architectures (pure-Rust crates link those with rust-lld: no cross gcc needed)
+echo "Adding Rust targets: \$RUST_TARGET and musl cross targets"
+rustup target add "\$RUST_TARGET" \
+  aarch64-unknown-linux-musl \
+  armv7-unknown-linux-musleabihf \
+  x86_64-unknown-linux-musl
 
 # Clean up Rust cache
 rm -rf "\$RUST_HOME/registry" "\$RUST_HOME/git"

@@ -11,6 +11,7 @@ DockerHub link: https://hub.docker.com/r/telosalliance/ubuntu-26.04
 - Version Control: `git`
 - Build Systems: `autotools`, `cmake`, `make`
 - Compilers: `g++`, `gcc`, `golang`, `rustc`
+- Rust targets: `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`, `armv7-unknown-linux-musleabihf` on every architecture. The image has no ARM cross gcc, so crates without C code link the foreign targets with `rust-lld`, e.g. `CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=rust-lld`.
 - Scripting Languages: `nodejs`/`npm`/`yarn`/`pnmp`, `perl`, `python`
 - Debug / Analysis: `cppcheck`, `gdb`, `shellcheck`, `valgrind`
 
